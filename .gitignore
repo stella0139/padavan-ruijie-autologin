@@ -1,0 +1,22 @@
+# Personal credentials & local configs (NEVER commit!)
+ruijie_autologin.conf
+*.secret
+*.env
+config.ini
+
+# Router backups & packet captures
+backup/
+*.tgz
+*.tar.bz2
+*nvram*.txt
+*.pcap
+*.pcapng
+
+# Python & build caches
+__pycache__/
+*.pyc
+.libs/
+.venv/
+venv/
+*.exe
+*.o

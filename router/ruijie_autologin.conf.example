@@ -1,0 +1,21 @@
+# 锐捷 ePortal 路由器自动登录配置文件示例
+# 部署时复制为 /etc/storage/ruijie_autologin.conf (Padavan) 或 /etc/ruijie_autologin.conf (OpenWrt)
+# 建议设置权限 chmod 600
+
+# 登录账号
+USERID="your_account_id"
+
+# 登录密码
+PASSWORD="your_password_here"
+
+# ePortal 认证服务器 IP 或域名（未认证时浏览器跳转到的地址）
+PORTAL="10.254.0.1"
+
+# 服务出口名称（门户登录请求中的 service 原值，如 internet 或对应运营商名称）
+SERVICE_RAW="internet"
+
+# 路由器 WAN 口网卡名（Padavan 常见为 eth3 或 eth2.2，OpenWrt 按实际接口填写）
+WAN_IF="eth3"
+
+# 可选：若门户 pageInfo 接口未返回公钥，可手动指定备用 RSA Modulus (16进制)
+FALLBACK_RSA_MOD=""
