@@ -89,16 +89,30 @@ PW="/etc/storage/post_wan_script.sh"
 if [ -f "$PW" ] && ! grep -q "ruijie_autologin.sh" "$PW"; then
     cat >> "$PW" << 'EOF'
 
-### -------- 校园网 WAN 上线自动检测触发 --------
+### -------- WAN 上线自动检测触发 --------
 if [ "$1" = "up" ]; then
     if [ -x /etc/storage/bin/ruijie_autologin.sh ]; then
-        ( sleep 8; /etc/storage/bin/ruijie_autologin.sh ) >/dev/null 2>&1 &
+        ( sleep 1; /etc/storage/bin/ruijie_autologin.sh recover ) </dev/null >/dev/null 2>&1 &
     fi
 fi
-### ---------------------------------------------
+### --------------------------------------
 EOF
 fi
 
+# 配置 started_script.sh 开机启动后台守护进程
+ST="/etc/storage/started_script.sh"
+if [ -f "$ST" ] && ! grep -q "ruijie_autologin.sh daemon" "$ST"; then
+    cat >> "$ST" << 'EOF'
+
+# 启动锐捷 ePortal 后台快速检测守护进程
+if [ -x /etc/storage/bin/ruijie_autologin.sh ]; then
+    /etc/storage/bin/ruijie_autologin.sh daemon </dev/null >/dev/null 2>&1 &
+fi
+EOF
+fi
+
+# 立即启动守护进程并固化至闪存
+/etc/storage/bin/ruijie_autologin.sh >/dev/null 2>&1 || true
 mtd_storage.sh save
 echo "[+] 部署完成并已固化至路由器闪存！"
 """

@@ -17,5 +17,9 @@ SERVICE_RAW="internet"
 # 路由器 WAN 口网卡名（Padavan 常见为 eth3 或 eth2.2，OpenWrt 按实际接口填写）
 WAN_IF="eth3"
 
+# 可选：交换机在无感认证完成前临时分配的隔离网段前缀（仅当正式上网 IP 不在该网段时填写）
+# 命中该前缀时脚本会立即释放租约并重新广播 DHCP DISCOVER，无需等待单播续租超时
+QUARANTINE_PREFIX=""
+
 # 可选：若门户 pageInfo 接口未返回公钥，可手动指定备用 RSA Modulus (16进制)
 FALLBACK_RSA_MOD=""

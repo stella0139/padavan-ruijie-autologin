@@ -1,7 +1,7 @@
-### -------- 校园网门户主机路由与 WAN 上线触发 --------
+### -------- WAN 上线触发 ePortal 检测 --------
 if [ "$1" = "up" ]; then
     if [ -x /etc/storage/bin/ruijie_autologin.sh ]; then
-        ( sleep 8; /etc/storage/bin/ruijie_autologin.sh ) >/dev/null 2>&1 &
+        ( sleep 1; /etc/storage/bin/ruijie_autologin.sh recover ) </dev/null >/dev/null 2>&1 &
     fi
 fi
-### ---------------------------------------------------
+### -------------------------------------------
